@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TRUST-EYE | Smart Risk Control SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-page" class="page-container">
+        <h1>TRUST-EYE Enterprise Login</h1>
+        <p>CNN-based Micro-expression Risk Identification Tool</p>
+        <input type="text" id="username" placeholder="Enterprise Account ID">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div id="pricing-page" class="page-container" style="display: none;">
+        <h2>Service Subscription</h2>
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-pricing-main')">💰 Select Tier</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-company')">🏢 Company Profile</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-subscription')">💎 SLA Guarantee</button>
+        </div>
+        <div id="tab-pricing-main" class="tab-content">
+            <div class="tier-cards">
+                <div class="card">
+                    <h3>Standard</h3>
+                    <p>For SMEs and Micro-lenders</p>
+                    <button onclick="selectTier('standard')">Select Standard</button>
+                </div>
+                <div class="card">
+                    <h3>Professional</h3>
+                    <p>Dedicated Compute & Priority Support</p>
+                    <button onclick="selectTier('professional')">Select Professional</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="payment-page" class="page-container" style="display: none;">
+        <h2>Confirm Payment</h2>
+        <p>Selected Tier: <span id="selected-tier-name" style="color:#00d2ff; font-weight: bold;"></span></p>
+        <img src="qrcode.jpg" alt="Payment QR Code" style="width:200px; border-radius:10px; margin:20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+        <br>
+        <button onclick="simulatePayment()" style="border-color:#28a745; color:#28a745">I have completed payment</button>
+        <button onclick="cancelPayment()" style="border-color:#dc3545; color:#dc3545; margin-left: 10px;">Cancel</button>
+        <p id="payment-status" style="display:none; color:#00d2ff; margin-top:15px; font-weight: bold;">🔄 Verifying payment status with gateway...</p>
+    </div>
+
+    <div id="dashboard-page" class="page-container" style="display: none;">
+        <h2>Risk Identification Workspace</h2>
+        <p id="current-tier-display" style="color:#d4af37; font-weight: bold;"></p>
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-analysis')">🔍 Risk Analysis</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-company')">🏢 Company Profile</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-subscription')">💎 Tier Details</button>
+        </div>
+        <div id="tab-analysis" class="tab-content">
+            <div class="upload-section">
+                <input type="file" id="image-upload" accept="image/*">
+                <button onclick="startAnalysis()">Start Analysis</button>
+            </div>
+            <div id="loading-area" style="display:none; color: #00d2ff; font-weight: bold; margin-top: 20px;">
+                <p>🔄 AI scanning in progress, extracting facial landmarks...</p>
+            </div>
+            <div id="result-area" style="display:none; margin-top: 30px; padding: 20px; background: rgba(40, 167, 69, 0.1); border-radius: 4px; text-align: left;">
+                <h3 style="margin-top: 0;">Report Details</h3>
+                <p style="font-weight: bold;">Risk Level: <span id="risk-level"></span></p>
+                <p id="match-details" style="line-height: 1.6;"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="common-info-area" class="page-container" style="display:none; border-top:none; border-radius:0 0 12px 12px; margin-top:10px">
+        <div id="tab-company" class="tab-content" style="display:none">
+            <div class="info-panel">
+                <h3>About TRUST-EYE Tech</h3>
+                <p>TRUST-EYE is a fintech enterprise focused on applying <strong>Convolutional Neural Network (CNN)</strong> facial recognition technology to financial risk control.</p>
+                <p>We provide lightweight auxiliary risk identification solutions for regional banks, virtual banks, and licensed money lenders in Hong Kong to combat increasingly complex credit fraud.</p>
+                <p><strong>Core Mission:</strong> To supplement traditional credit scoring with a "honesty" dimension via non-invasive micro-expression analysis, helping institutions lower default rates.</p>
+            </div>
+        </div>
+        <div id="tab-subscription" class="tab-content" style="display:none">
+            <div class="info-panel">
+                <h3>Enterprise Service Level Agreement (SLA)</h3>
+                <p>We understand business continuity is critical. TRUST-EYE guarantees:</p>
+                <ul style="list-style: none; padding-left: 0; line-height: 1.8;">
+                    <li>🚀 <strong>System Stability:</strong> Cloud-native architecture with <strong>99.9%</strong> annual uptime.</li>
+                    <li>🔒 <strong>Data Security:</strong> All facial data is encrypted; fully compliant with HK PDPO.</li>
+                    <li>⏱️ <strong>Response Time:</strong>
+                        <br>• Standard: Email support, 24-hour resolution.
+                        <br>• Professional: 1-on-1 phone/WeChat support, 4-hour rapid response.
+                    </li>
+                    <li>🛡️ <strong>Algorithm Iteration:</strong> Weekly model updates to capture the latest fraud patterns.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
