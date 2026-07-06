@@ -1,16 +1,19 @@
 body {
-    /* 1. 核心修复：加入各大平台的最佳中文无衬线字体，笔画均匀 */
     font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    
-    /* 2. 核心修复：开启 Mac 和 Webkit 浏览器的字体抗锯齿，让发光字体更清晰平滑 */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
-    /* 下面保留我们之前写好的暗黑科技网格背景，不要动它 */
-    background: #0a0a0a radial-gradient(circle at center, rgba(0,210,255,0.05) 0%, transparent 70%);
     background-color: #0a0a0a;
-    background-image: linear-gradient(rgba(0,210,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,210,255,0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 30px 30px, 30px 30px;
+    background-image: 
+        /* 🌟 新增：亮银色斜向金属纹理 (提升高级感) */
+        repeating-linear-gradient(45deg, rgba(192, 192, 208, 0.03) 0px, rgba(192, 192, 208, 0.03) 2px, transparent 2px, transparent 15px),
+        /* 原有的科技蓝网格 */
+        linear-gradient(rgba(0,210,255,0.03) 1px, transparent 1px), 
+        linear-gradient(90deg, rgba(0,210,255,0.03) 1px, transparent 1px),
+        /* 🌟 新增：中心银色渐变光晕 */
+        radial-gradient(circle at center, rgba(200, 210, 220, 0.06) 0%, transparent 60%);
+    
+    background-size: 100% 100%, 30px 30px, 30px 30px, 100% 100%;
     color: #e0e0e0; 
     text-align: center; 
     padding: 40px;
@@ -18,6 +21,8 @@ body {
 .page-container {
     background: #121212; max-width: 650px; margin: 0 auto; padding: 30px;
     border-radius: 12px; border: 1px solid #222; box-shadow: 0 0 20px rgba(0,210,255,0.1);
+    border: 1px solid rgba(192, 192, 208, 0.25);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(192, 192, 208, 0.05);
 }
 h1, h2 { color: #00d2ff; }
 input { display: block; width: 80%; margin: 10px auto; padding: 10px; background: #1a1a1a; border: 1px solid #333; color: #00d2ff; }
@@ -30,3 +35,66 @@ button:hover { background: #00d2ff; color: #000; }
 .card { flex: 1; border: 1px solid #333; padding: 20px; border-radius: 8px; }
 .info-panel { text-align: left; background: rgba(0,210,255,0.02); padding: 15px; border-radius: 8px; }
 .upload-section { border: 2px dashed #00d2ff; padding: 20px; margin: 20px 0; }
+
+/* 🌟 全局科技银色边框装饰 (UI升级) */
+body::after {
+    content: "";
+    /* 将装饰框固定在屏幕上，不随滚动条移动 */
+    position: fixed; 
+    /* 控制银线距离屏幕边缘的位置，完美契合你画的红线 */
+    top: 0px;
+    bottom: 20px;
+    left: 40px;
+    right: 40px;
+    
+    /* ⚠️ 极其关键：让鼠标可以“穿透”这个装饰层，绝对不会挡住里面的按钮点击 */
+    pointer-events: none; 
+    z-index: 9999;
+    
+    /* 只保留左、右、底部的亮银色实体线条，顶部留空 */
+    border-left: 1.5px solid rgba(200, 210, 220, 0.4);
+    border-right: 1.5px solid rgba(200, 210, 220, 0.4);
+    border-bottom: 3px solid rgba(200, 210, 220, 0.7);
+    border-top: none;
+    
+    /* 底部角落增加科技感的圆角过渡 */
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    
+    /* 添加赛博朋克风的银色内发光与外发光，让线条具有“能量流动”的质感 */
+    box-shadow: 
+        inset 15px 0px 30px -15px rgba(200, 210, 220, 0.15),
+        inset -15px 0px 30px -15px rgba(200, 210, 220, 0.15),
+        inset 0px -20px 40px -15px rgba(200, 210, 220, 0.25),
+        0px 10px 20px -5px rgba(200, 210, 220, 0.3);
+}
+
+/* 🌟 边缘战术斜纹装饰 (UI升级) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    
+    /* 鼠标穿透，绝对不影响点击 */
+    pointer-events: none;
+    z-index: 9998; /* 放在银色发光边框(9999)的下面一层 */
+    
+    /* 战术斜线：45度角，稀疏分布 (间隔25px)，使用主题青蓝色 */
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(0, 210, 255, 0.12) 0px,    /* 线条颜色，透明度调至0.12非常柔和 */
+        rgba(0, 210, 255, 0.12) 2px,    /* 线条宽度为 2px */
+        transparent 2px,
+        transparent 25px                /* 留白宽度为 25px，拒绝密集恐惧 */
+    );
+    
+    /* 魔法遮罩：掏空屏幕中间，只让你画红线的“左右40px”和“底部20px”显示斜纹 */
+    -webkit-mask-image: 
+        linear-gradient(to right, black 40px, transparent 40px),
+        linear-gradient(to left, black 40px, transparent 40px),
+        linear-gradient(to top, black 20px, transparent 20px);
+    mask-image: 
+        linear-gradient(to right, black 40px, transparent 40px),
+        linear-gradient(to left, black 40px, transparent 40px),
+        linear-gradient(to top, black 20px, transparent 20px);
+}

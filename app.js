@@ -94,13 +94,15 @@ async function simulatePayment() {
 const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 function startAnalysis() {
-    const fileInput = document.getElementById('image-upload');
-    if (fileInput.files.length === 0) return alert("Please upload a facial image for analysis.");
+    // 🌟 核心改动：获取上传的视频文件
+    const fileInput = document.getElementById('video-upload');
+    if (fileInput.files.length === 0) return alert("Please upload a facial video for continuous analysis.");
     
     document.getElementById('result-area').style.display = 'none';
     document.getElementById('loading-area').style.display = 'block';
     
-    const delay = userTier === 'professional' ? 2000 : 8000;
+    // 模拟不同套餐的处理速度
+    const delay = userTier === 'professional' ? 3000 : 9000;
     
     setTimeout(() => {
         document.getElementById('loading-area').style.display = 'none';
@@ -111,26 +113,26 @@ function startAnalysis() {
         const riskLevel = document.getElementById('risk-level');
         const matchDetails = document.getElementById('match-details');
         
-        // Changed to check for the english word "safe" or "danger" in the filename
+        // 🌟 核心改动：全新编写的“视频级”动态侦测报告
         if (name.includes('safe')) {
-            const score = getRandom(90, 99); 
+            const score = getRandom(92, 99); 
             riskLevel.innerHTML = "<span style='color: #28a745; font-weight: bold;'>Low Risk (Safe)</span>";
-            matchDetails.innerText = `Natural expression (${score}%). No micro-expressions associated with deceit or anxiety detected. Preliminary anti-fraud check passed.`;
+            matchDetails.innerText = `Continuous natural expressions detected across all frames (${score}%). No temporal micro-expressions associated with deceit. Frame-by-frame anti-fraud check passed.`;
             resultArea.style.borderLeft = "6px solid #28a745";
             resultArea.style.background = "rgba(40, 167, 69, 0.1)";
             
         } else if (name.includes('danger')) {
-            const score1 = getRandom(82, 96); 
-            const score2 = getRandom(70, 85);
+            const score1 = getRandom(85, 96); 
+            const score2 = getRandom(75, 88);
             riskLevel.innerHTML = "<span style='color: #dc3545; font-weight: bold;'>High Risk (Critical)</span>";
-            matchDetails.innerText = `Frequent gaze evasion (${score1}%), abnormal perioral muscle tension (${score2}%). Model indicates high-risk multi-lending traits. Immediate rejection recommended!`;
+            matchDetails.innerText = `Frequent gaze evasion detected over 120 continuous frames (${score1}%), abnormal perioral muscle tension variations (${score2}%). Model indicates high-risk temporal traits. Immediate rejection recommended!`;
             resultArea.style.borderLeft = "6px solid #dc3545";
             resultArea.style.background = "rgba(220, 53, 69, 0.1)";
             
         } else {
-            const score = getRandom(40, 65);
+            const score = getRandom(45, 68);
             riskLevel.innerHTML = "<span style='color: #ffc107; font-weight: bold;'>Medium Risk (Review Required)</span>";
-            matchDetails.innerText = `Slight anxiety traits (${score}%). No high-risk blacklist hits. Manual review recommended.`;
+            matchDetails.innerText = `Slight anxiety micro-expressions detected in specific video segments (${score}%). Manual review of the highlighted timecodes recommended.`;
             resultArea.style.borderLeft = "6px solid #ffc107";
             resultArea.style.background = "rgba(255, 193, 7, 0.1)";
         }
